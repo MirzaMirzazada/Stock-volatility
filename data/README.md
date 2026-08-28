@@ -1,73 +1,54 @@
-# Financial Volatility Modeling
+# Data
 
-## Overview
+This directory is used for financial market data used in the volatility modeling project.
 
-This project investigates the volatility dynamics of the S&P 500
-using statistical analysis, rolling volatility, GARCH modeling,
-and Monte Carlo simulation.
+## Data Source
 
-## Objectives
+The S&P 500 historical market data is obtained using the `yfinance` Python library.
 
-The project aims to:
+Ticker:
 
-1. Analyze historical market prices
-2. Calculate logarithmic returns
-3. Measure historical volatility
-4. Analyze volatility clustering
-5. Estimate a GARCH(1,1) model
-6. Forecast volatility
-7. Simulate future price paths using Monte Carlo methods
-8. Evaluate volatility forecasts out-of-sample
+```text
+^GSPC
+```
 
-## Methods
+The dataset contains daily market information including:
 
-### Log Returns
+* Open price
+* High price
+* Low price
+* Close price
+* Trading volume
 
-r_t = ln(P_t / P_{t-1})
+## Time Period
 
-### Historical Volatility
+The analysis uses daily S&P 500 data from:
 
-Daily volatility is estimated using the standard deviation
-of logarithmic returns.
+```text
+2010-01-01
+```
 
-Annualized volatility is calculated as:
+to:
 
-σ_annual = σ_daily × √252
+```text
+2026-01-01
+```
 
-### Rolling Volatility
+## Data Processing
 
-A 30-day rolling standard deviation is used to examine
-changes in volatility over time.
+The raw market data is downloaded programmatically and processed in the main Jupyter notebook.
 
-### GARCH(1,1)
+The analysis includes:
 
-The conditional variance is modeled as:
+1. Removing missing observations
+2. Extracting closing prices
+3. Calculating logarithmic returns
+4. Calculating historical volatility
+5. Calculating rolling volatility
+6. Preparing returns for GARCH modeling
 
-σ²_t = ω + αε²_{t-1} + βσ²_{t-1}
+## Reproducibility
 
-### Monte Carlo Simulation
+The dataset does not need to be manually downloaded. It can be retrieved by running the data collection section of the notebook.
 
-Geometric Brownian motion is used to generate multiple
-possible future price paths.
-
-
-
-## Historical Price
-
-![S&P 500 Price](figures/price.png)
-
-## Return Distribution
-
-![Return Distribution](figures/return_distribution.png)
-
-## Rolling Volatility
-
-![Rolling Volatility](figures/rolling_volatility.png)
-
-## GARCH Volatility
-
-![GARCH](figures/garch_volatility.png)
-
-## Monte Carlo Simulation
-
-![Monte Carlo](figures/monte_carlo.png)
+This approach keeps the repository lightweight and allows the analysis to be reproduced using the same data source.
